@@ -1,0 +1,77 @@
+# Default configuration for GPU Clustering workflow
+# Override any parameter via CLI: --param value
+
+# -----------------------------------------------------------
+# Data settings
+# -----------------------------------------------------------
+data:
+  # Path to a CSV file, or "synthetic" to generate sample data
+  source: "synthetic"
+  n_samples: 10000
+  n_features: 20
+  random_state: 42
+  # Optional: scale features before clustering (recommended for KMeans/DBSCAN)
+  scale: true
+
+# -----------------------------------------------------------
+# Algorithm: "kmeans", "dbscan", or "hdbscan"
+# -----------------------------------------------------------
+algorithm: "kmeans"
+
+# -----------------------------------------------------------
+# KMeans parameters
+# -----------------------------------------------------------
+kmeans:
+  n_clusters: 8
+  max_iter: 300
+  tol: 1.0e-4
+  init: "scalable-k-means++"
+  n_init: "auto"
+  oversampling_factor: 2.0
+  max_samples_per_batch: 32768
+  random_state: 42
+
+# -----------------------------------------------------------
+# DBSCAN parameters
+# -----------------------------------------------------------
+dbscan:
+  eps: 0.5
+  min_samples: 5
+  metric: "euclidean"
+  algorithm: "brute"
+  max_mbytes_per_batch: null
+  calc_core_sample_indices: true
+
+# -----------------------------------------------------------
+# HDBSCAN parameters
+# -----------------------------------------------------------
+hdbscan:
+  min_cluster_size: 5
+  min_samples: null
+  cluster_selection_epsilon: 0.0
+  max_cluster_size: 0
+  metric: "euclidean"
+  alpha: 1.0
+  cluster_selection_method: "eom"
+  allow_single_cluster: false
+  prediction_data: false
+
+# -----------------------------------------------------------
+# Evaluation settings
+# -----------------------------------------------------------
+evaluation:
+  # Compute silhouette score (can be slow for large datasets)
+  silhouette: true
+  # If ground-truth labels are available (column name or null)
+  ground_truth_column: null
+
+# -----------------------------------------------------------
+# Output settings
+# -----------------------------------------------------------
+output:
+  # Directory for results
+  dir: "outputs"
+  # Save cluster labels to CSV
+  save_labels: true
+  # Save evaluation metrics to JSON
+  save_metrics: true
